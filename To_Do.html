@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./app.css">
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrTlwYm4EMQvvfti6qF_lixnm17SrrgKClaA&s">
+</head>
+<body>
+  <header class="fixed h-10 w-full flex justify-center items-center z-999">
+    <nav class="text-purple-200 px-150 py-4 rounded-3xl inset-0 bg-transparent backdrop-blur-2xl border-1 border-gray-400">
+      <div id="card">
+        <div id="loader">
+          <p id="cardpara">It's</p>
+          <div id="words">
+            <span id="word">Focusly</span>
+            <span id="word">To-Do App</span>
+            <span id="word">Taskly</span>
+            <span id="word">Doer</span>
+            <span id="word">NexTask</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <section class="h-screen w-full flex flex-col justify-center items-center bg-[url('https://4kwallpapers.com/images/wallpapers/purple-abstract-3440x1440-17786.jpg')] bg-cover">
+    <div class="absolute top-35">
+    <h1 id="heading-hero-sc" class="text-4xl font-light">To-Do Application</h1>
+    </div>
+   <div class="">
+    <div class="w-fit h-fit px-10 py-10 bg-transparent backdrop-blur-3xl rounded-md shadow-2xl shadow-black ">
+            <form itemref="main-container" action="" class="w-100 h-fit py-4">
+                <div id="container-1" class="w-full h-fit flex justify-center items-center gap-2">
+                <input id="todo-input"
+                class="bg-zinc-200 text-zinc-600 font-mono ring-1 ring-zinc-400 focus:ring-2 focus:ring-green-400 outline-none duration-300 placeholder:text-zinc-600 placeholder:opacity-50 rounded-sm px-8 py-4 shadow-md focus:shadow-lg focus:shadow-green-500"
+                autocomplete="off"
+                placeholder="Enter To-Do....."
+                name="text"
+                type="text"
+                />
+                <button id="addbtn"
+                class="relative h-15 px-6 rounded-lg overflow-hidden transition-all duration-500 group"
+                >
+                <div
+                  class="absolute inset-0 rounded-lg p-[2px] bg-gradient-to-b from-[#654358] via-[#17092A] to-[#2F0D64]"
+                >
+                  <div class="absolute inset-0 bg-[#170928] rounded-lg opacity-90"></div>
+                </div>
+                <div class="absolute inset-[2px] bg-[#170928] rounded-lg opacity-95"></div>
+                <div
+                  class="absolute inset-[2px] bg-gradient-to-r from-[#170928] via-[#1d0d33] to-[#170928] rounded-lg opacity-90"
+                ></div>
+                <div
+                  class="absolute inset-[2px] bg-gradient-to-b from-[#654358]/40 via-[#1d0d33] to-[#2F0D64]/30 rounded-lg opacity-80"
+                ></div>
+                <div
+                  class="absolute inset-[2px] bg-gradient-to-br from-[#C787F6]/10 via-[#1d0d33] to-[#2A1736]/50 rounded-lg"
+                ></div>
+                <div
+                  class="absolute inset-[2px] shadow-[inset_0_0_15px_rgba(199,135,246,0.15)] rounded-lg"
+                ></div>
+                <div class="relative flex items-center justify-center gap-2">
+                  <span
+                    class="text-lg font-normal bg-gradient-to-b from-[#D69DDE] to-[#B873F8] bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(199,135,246,0.4)] tracking-tighter"
+                  >
+                    Add To-Do
+                  </span>
+                </div>
+                <div
+                  class="absolute inset-[2px] opacity-0 transition-opacity duration-300 bg-gradient-to-r from-[#2A1736]/20 via-[#C787F6]/10 to-[#2A1736]/20 group-hover:opacity-100 rounded-lg"
+                ></div>
+                </button>
+            </div>
+            <div id="container-2"></div>
+          </form>
+    </div>
+  </section> 
+    <script>
+      
+      document.addEventListener("DOMContentLoaded",(e)=>{
+        let storeddata = JSON.parse(localStorage.getItem('todocontent'))
+        console.log('page loaded')
+        storeddata.forEach((data,index)=>{
+
+        let todocontainer = document.createElement('div')
+        todocontainer.id = 'todoremover-' + index;
+        
+        let para = document.createElement('p')
+        let delbtn = document.createElement('button')
+        delbtn.classList.add('delbtn')
+        let chkbox = document.createElement('input')
+        chkbox.setAttribute('type','checkbox')
+        chkbox.classList.add('w-8','h-8','ml-2')
+        chkbox.addEventListener('change',()=>{
+          para.classList.toggle('line-through')
+          para.classList.add('text-red-500')
+          para.classList.toggle('font-bold')
+        })
+
+        let inputval = document.querySelector('#todo-input').value
+
+        delbtn.innerHTML = `
+             <button
+             style="
+             margin-right: 5px;
+                 width:80px;
+                 height:40px;
+                 background:#e62222;
+                 border:none;
+                 border-radius:5px;
+                 box-shadow:1px 1px 3px rgba(0,0,0,0.15);
+                 cursor:pointer;
+                 display:flex;
+                 align-items:center;
+                 justify-content:center;
+                 position:relative;
+                 transition: 
+                 background 0.2s ease,
+                   transform 0.2s ease,
+                   box-shadow 0.2s ease;
+               "
+               >
+               <span
+               style="
+               color:white;
+               font-weight:bold;
+               font-size:16px;
+               position:absolute;
+               left:25px;
+               "
+               >
+               Delete
+               </span>
+               
+               <span
+                 class="xicon"
+                 style="
+                   color:white;
+                   font-size:24px;
+                   font-weight:100;
+                   position:absolute;
+                   right:20px;
+                   top:50%;
+                   transform:translateY(-50%);
+                   transition:transform 0.2s ease;
+                 "
+                 
+                 >
+               </span>
+             </button>`
+             
+                para.innerHTML = `
+                <p
+                  style="
+                    dislay: inline;
+                    padding-right: 200px;
+                    font-size:22px;
+                    color: black;
+                    font-family: 'Segoe UI', sans-serif;
+                    margin:5px 0;
+                    transition:0.3s;
+                  "
+                >
+                  ${data}
+                </p>
+                `
+                todocontainer.appendChild(chkbox)
+                todocontainer.appendChild(para)
+                todocontainer.appendChild(delbtn)
+                 delbtn.addEventListener('click', () => {
+                   todocontainer.remove();
+                   let storeddata = JSON.parse(localStorage.getItem('todocontent')) || []; 
+                   storeddata.splice(index, 1);
+                   localStorage.setItem('todocontent', JSON.stringify(storeddata));
+                   
+                               storeddata.splice(index, 1);
+            localStorage.setItem('todocontent', JSON.stringify(storeddata));
+                 });
+                 
+                todocontainer.classList.add('flex','items-center','justify-between','h-12','w-auto','bg-purple-200','rounded-md','mt-3')
+                document.querySelector('#container-2').appendChild(todocontainer)          
+        })
+      })
+
+
+      document.querySelector('#addbtn').addEventListener('click',()=>{
+        let inputval = document.querySelector('#todo-input').value
+        if(inputval === ''){
+        }
+        else{
+          let inputval = document.querySelector('#todo-input').value;
+          todofn(inputval);
+          document.querySelector('#todo-input').value = ''
+        }
+
+        document.querySelector('#heading-hero-sc').remove()      
+      })
+      
+      
+      function todofn(){
+        event.preventDefault()
+        let todocontainer = document.createElement('div')
+        todocontainer.id = 'todoremover'
+        let para = document.createElement('p')
+        let delbtn = document.createElement('button')
+        delbtn.classList.add('delbtn')
+        let chkbox = document.createElement('input')
+        chkbox.setAttribute('type','checkbox')
+        chkbox.classList.add('w-8','h-8','ml-2')
+        chkbox.addEventListener('change',()=>{
+          para.classList.toggle('line-through')
+          para.classList.add('text-red-500')
+          para.classList.toggle('font-bold')
+        })
+        let index = storingfn(); 
+        todocontainer.id = 'todoremover-' + index;
+        let inputval = document.querySelector('#todo-input').value
+
+        delbtn.innerHTML = `
+             <button
+             style="
+             margin-right: 5px;
+                 width:80px;
+                 height:40px;
+                 background:#e62222;
+                 border:none;
+                 border-radius:5px;
+                 box-shadow:1px 1px 3px rgba(0,0,0,0.15);
+                 cursor:pointer;
+                 display:flex;
+                 align-items:center;
+                 justify-content:center;
+                 position:relative;
+                 transition: 
+                 background 0.2s ease,
+                   transform 0.2s ease,
+                   box-shadow 0.2s ease;
+               "
+               >
+               <span
+               style="
+               color:white;
+               font-weight:bold;
+               font-size:16px;
+               position:absolute;
+               left:25px;
+               "
+               >
+               Delete
+               </span>
+               
+               <span
+                 class="xicon"
+                 style="
+                   color:white;
+                   font-size:24px;
+                   font-weight:100;
+                   position:absolute;
+                   right:20px;
+                   top:50%;
+                   transform:translateY(-50%);
+                   transition:transform 0.2s ease;
+                 "
+                 
+                 >
+               </span>
+             </button>`
+             
+                para.innerHTML = `
+                <p
+                  style="
+                    dislay: inline;
+                    padding-right: 200px;
+                    font-size:22px;
+                    color: black;
+                    font-family: 'Segoe UI', sans-serif;
+                    margin:5px 0;
+                    transition:0.3s;
+                  "
+                >
+                  ${inputval}
+                </p>
+                `
+                todocontainer.appendChild(chkbox)
+                todocontainer.appendChild(para)
+                todocontainer.appendChild(delbtn)
+                 delbtn.addEventListener('click', () => {
+                   todocontainer.remove();
+                   let storeddata = JSON.parse(localStorage.getItem('todocontent')) || []; 
+                   storeddata.splice(index, 1);
+                   localStorage.setItem('todocontent', JSON.stringify(storeddata));
+                 });
+                 
+                todocontainer.classList.add('flex','items-center','justify-between','h-12','w-auto','bg-purple-200','rounded-md','mt-3')
+                document.querySelector('#container-2').appendChild(todocontainer)
+      }
+
+      function storingfn() {
+        let inputvalue = document.querySelector('#todo-input').value;    
+        let storeddata = JSON.parse(localStorage.getItem('todocontent')) || [];     
+        storeddata.push(inputvalue);       
+        let index = storeddata.length - 1;     
+        localStorage.setItem('todocontent', JSON.stringify(storeddata));      
+        return index;
+      }
+
+    </script>
+</body>
+</html>
